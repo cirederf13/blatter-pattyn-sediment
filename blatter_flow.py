@@ -1080,20 +1080,18 @@ def compare_glaciers():
         Tfl   = np.array(Tfl_arr)
         Tdef  = np.array(Tdef_arr)
 
-        ax.fill_between(D_mm, 0,   Tfl, color=col, alpha=0.30, label='fluvial')
-        ax.fill_between(D_mm, Tfl, Tfl + Tdef, color='saddlebrown', alpha=0.25,
-                        label='till deformation')
-        ax.fill_between(D_mm, Tfl + Tdef, T, color=col, alpha=0.10, label='basal ice (fringe + dispersed)')
-        ax.plot(D_mm, T,   color=col, lw=2.0, label='total export / potential erosion')
-        ax.plot(D_mm, Tfl, color=col, lw=1.2, ls='--', label='fluvial only')
-        ax.plot(D_mm, shield_arr, color='saddlebrown', lw=1.2, ls='-.',
+        ax.fill_between(D_mm, 0,   Tfl, facecolor='#2166ac33', edgecolor='#2166ac', hatch='xx', lw=0, label='fluvial')
+        ax.fill_between(D_mm, Tfl, Tfl + Tdef, facecolor='#8c6d3333', edgecolor='#8c6d31', hatch='///', lw=0, label='till deformation')
+        ax.fill_between(D_mm, Tfl + Tdef, T, facecolor='#00808033', edgecolor='teal', hatch='...', lw=0, label='basal ice (fringe + dispersed)')
+        ax.plot(D_mm, T,   color='k', lw=2.0, label='total export / potential erosion')
+        ax.plot(D_mm, Tfl, color='#2166ac', lw=1.4, ls='--', label='fluvial only')
+        ax.plot(D_mm, shield_arr, color='#8c6d31', lw=1.4, ls='-.',
                 label='actual / potential erosion (till shielding)')
-        ax.axvline(D_FINE * 1000, color='darkorange', lw=1.0, ls=':', alpha=0.8,
-                   label=f'fine ref.  ({D_FINE*1e6:.0f} $\\mu$m)')
-        ax.axvline(D_GRAIN * 1000, color='saddlebrown', lw=1.0, ls=':', alpha=0.8,
-                   label=f'coarse ref.  ({D_GRAIN*1000:.0f} mm)')
 
         ax.set_xscale('log')
+        ax.set_xticks([0.01, D_FINE * 1000, 1, D_GRAIN * 1000, 100])
+        ax.set_xticklabels(['0.01', f'{D_FINE*1e3:.3f}\nfine ref.', '1', f'{D_GRAIN*1e3:.0f}\ncoarse ref.', '100'])
+        ax.xaxis.set_minor_formatter(plt.NullFormatter())
         ax.set_ylabel('Export / potential erosion')
         ax.set_title(f'{name}  —  $Q_w$ = {Qw:.0f} m³/s', fontsize=20)
         ax.set_ylim(0, 1.05)
@@ -1101,7 +1099,7 @@ def compare_glaciers():
 
     axes[-1].set_xlabel('Grain size  $D$  (mm)')
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, fontsize=10, loc='lower center', ncol=3, bbox_to_anchor=(0.5, -0.06))
+    fig.legend(h, l, fontsize=10, loc='lower center', ncol=2, bbox_to_anchor=(0.5, -0.04))
 
     for ax, lbl in zip(axes, 'abc'):
         ax.text(0.01, 0.97, f'({lbl})', transform=ax.transAxes,

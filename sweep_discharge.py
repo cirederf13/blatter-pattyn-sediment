@@ -1,4 +1,4 @@
-"""Section 5.3: transfer ratio of each glacier when its discharge is multiplied by 0.03 to 30, at 63 um and 10 mm, with the largest
+"""Section 4.5: transfer ratio of each glacier when its discharge is multiplied by 0.03 to 30, at 63 um and 10 mm, with the largest
 relative residual of the sediment budget."""
 import numpy as np
 import blatter_flow as bf

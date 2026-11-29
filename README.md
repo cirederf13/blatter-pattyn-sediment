@@ -25,22 +25,23 @@ Run the scripts from this directory. Figures are written to `figures/`, transien
 
 | Paper | Command | Notes |
 |---|---|---|
-| Fig. 3 | `python fig3_verification.py` | solver verification and velocities |
-| Figs. 4 and 5 | `python fig4_5_diagnostics.py` | steady state at 63 um and 10 mm; prints the sediment budgets |
-| Fig. 6 | `python fig6_export.py` | modelled erosion and export against the observed discharge |
-| Fig. 7 | `python fig7_fj_spatial.py` | Franz Josef Glacier along the flowline |
-| Fig. 8 | `python fig8_gorner_spatial.py` | Gornergletscher along the flowline |
-| Fig. 9 | `python fig9_grain_size.py` | export against grain size |
-| Fig. 10 and Section 4.5 | `./run_all_transient.sh`, then `python fig10_transient.py` | the transient runs take about 70 minutes with four runs in parallel; the figure script prints the numbers quoted in Section 4.5 |
+| Fig. 1 | `python fig1_sites.py` | map of the three glaciers; the elevation grids of `data/swiss/` come from `fetch_swissalti.py` and `fetch_copernicus.py` |
+| Fig. 4 | `python fig3_verification.py` | solver verification and velocities |
+| Figs. 5 and 6 | `python fig4_5_diagnostics.py` | steady state at 63 um and 10 mm; prints the sediment budgets |
+| Fig. 7 | `python fig6_export.py` | modelled erosion and export against the observed discharge |
+| Fig. 8 | `python fig7_fj_spatial.py` | Franz Josef Glacier along the flowline |
+| Fig. 9 | `python fig8_gorner_spatial.py` | Gornergletscher along the flowline |
+| Fig. 10 | `python fig9_grain_size.py` | export against grain size |
+| Fig. 11 and Section 4.6 | `./run_all_transient.sh`, then `python fig10_transient.py` | the transient runs take about 70 minutes with four runs in parallel; the figure script prints the numbers quoted in Section 4.6 |
 | Table 2 | `python table2_mixture.py` | mixture of grain sizes |
 | Table 3 | `python table3_naive_kg.py` | bulk estimate of the proportionality constant |
 | Proportionality constants | `python calibrate_kg.py` | K_g for l = 1, 2 and 3, reproduces `K_G_BY_LOADER` in `blatter_flow.py` |
 | Sections 4.1 and 4.3 (Franz Josef Glacier) | `python invert_fj_velocity.py` | inversion of C_s(x) and f(x) and the regression of the mapped erosion |
-| Section 5.3 and Appendix C | `python sweep_discharge.py` | transfer ratio against discharge and the budget residual |
-| Section 4.6 and Fig. 11 | `python sweep_parameters.py`, `python monte_carlo.py run`, `python monte_carlo.py transient`, `python monte_carlo.py control`, `python monte_carlo.py summary` | one-at-a-time sweep (10 min), 200 Latin hypercube draws (30 min), 30 transient runs with and without forcing (1 h each), then the percentiles, rank correlations and figure; times on eight cores |
+| Section 4.5 and Appendix B | `python sweep_discharge.py` | transfer ratio against discharge and the budget residual |
+| Section 4.7 and Fig. 12 | `python sweep_parameters.py`, `python monte_carlo.py run`, `python monte_carlo.py transient`, `python monte_carlo.py control`, `python monte_carlo.py summary` | one-at-a-time sweep (10 min), 200 Latin hypercube draws (30 min), 30 transient runs with and without forcing (1 h each), then the percentiles, rank correlations and figure; times on eight cores |
 | Tests | `python tests/test_blatter_flow.py --slow` | |
 
-Figures 1 and 2 are drawings and are not produced by the code. The parameters of Table 4 are the constants at the top of `blatter_flow.py` and `transient.py`.
+Figures 2 and 3 are drawings and are not produced by the code. The parameters of Table 4 are the constants at the top of `blatter_flow.py` and `transient.py`.
 
 ## Data
 
@@ -52,13 +53,17 @@ Figures 1 and 2 are drawings and are not produced by the code. The parameters of
 | `data/franzjosef/surface_velocity_2013.csv` | Observed surface speed against distance to the sampling station (Herman et al. 2015) |
 | `data/gorner/gorner.dat` | Gornergletscher flowline: distance, bed and surface elevation (De Doncker et al. 2026) |
 | `data/gorner/gorner_flowline.csv` | Along the flowline, the 2018 surface speed from Planet imagery, its uncertainty, and the provenance-derived erosion rate (De Doncker et al. 2026) |
+| `data/swiss/*.npz` | Elevation on 25 m (Gornergletscher) and 5 m (Haut Glacier d'Arolla) grids in EPSG:2056, from swissALTI3D 2019 (swisstopo) and, where it has no data (Italy), Copernicus GLO-30 (ESA) |
+| `data/arolla/osm_haut_arolla.json` | Outline of Haut Glacier d'Arolla, OpenStreetMap relation 14785812 (OpenStreetMap contributors, ODbL) |
+| `data/gorner/outline/`, `data/gorner/gorner_flowline_xy.csv` | 2018 outline and flowline coordinates (LV03) of Gornergletscher (De Doncker et al. 2026) |
+| `data/franzjosef/fj_map.npz` | Elevation (20 m, DigitalGlobe stereo DEM of January 2014) and glacier mask used for the map of Franz Josef Glacier (Herman et al. 2015) |
 | `data/inverted/*.npy` | C_s(x) and f(x) used in the paper (rows C_s and f) |
 
 The inversion scripts write their result to `output/`. Rerunning `invert_fj_velocity.py` gives the coefficients of `data/inverted/` exactly. Rerunning `invert_gorner_velocity.py` gives coefficients with the same misfit (a factor of 1.36 between modelled and observed speed) but not identical values, because the inversion of a speed profile alone does not fix C_s(x) and f(x) uniquely. The numbers of the paper use the files in `data/inverted/`.
 
 ## Citation
 
-Please cite the paper and the archived version of this repository (DOI to be added).
+Please cite the paper and the archived version of this repository (DOI 10.5281/zenodo.24016257).
 
 ## Licence
 

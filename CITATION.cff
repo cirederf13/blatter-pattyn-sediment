@@ -9,4 +9,5 @@ authors:
   - family-names: De Doncker
     given-names: Fien
 license: MIT
+doi: 10.5281/zenodo.24016257
 repository-code: "https://github.com/cirederf13/blatter-pattyn-sediment"

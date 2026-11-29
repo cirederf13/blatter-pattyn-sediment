@@ -57,12 +57,13 @@ except RuntimeError:
     ok_ar = False
 bf.MAXITER = old
 res.append((hbg.max() / dxg, ok_ar)); print(f'  Arolla, 79 nodes, H/dx = {hbg.max()/dxg:.2f}: {"converged" if ok_ar else "no convergence"}')
-for r, ok in res:
-    ax.plot(r, 1 if ok else 0, 'o', ms=10, color='g' if ok else 'r', mec='k')
+for i, (r, ok) in enumerate(res):
+    arolla = i == len(res) - 1
+    ax.plot(r, 1 if ok else 0, 'D' if arolla else 'o', ms=9 if arolla else 10, color='k' if arolla else '#0072B2', mec='k')
 ax.axvline(2.0, color='0.4', ls=':', lw=1.2)
-for k, (name, Hdx, c) in enumerate((('Arolla', 164/79.2, '#1b7837'), ('Gorner', 329/152, '#b2182b'), ('Franz Josef', 311/137, '#2166ac'))):
-    ax.axvline(Hdx, color=c, lw=1.5, alpha=.7); ax.text(Hdx + 0.06, 0.85 - 0.22 * k, f'{name} ({Hdx:.2f})', color=c, fontsize=9, ha='left')
-ax.plot([], [], 'o', color='g', mec='k', label='uniform slabs'); ax.plot([], [], 'o', color='r', mec='k', label="Haut Glacier d'Arolla on a finer grid (79 nodes)"); ax.legend(fontsize=8, loc='lower left')
+for k, (name, Hdx, c) in enumerate((('Arolla', 164/79.2, '#E69F00'), ('Gorner', 329/152, '#CC79A7'), ('Franz Josef', 311/137, '#009E73'))):
+    ax.axvline(Hdx, color=c, lw=1.5, alpha=.7); ax.text(2.36, 0.85 - 0.14 * k, f'{name} ({Hdx:.2f})', color=c, fontsize=9, ha='left', fontweight='bold', bbox=dict(fc='w', ec='none', pad=1, alpha=.8))
+ax.plot([], [], 'o', color='#0072B2', mec='k', label='uniform slabs'); ax.plot([], [], 'D', color='k', mec='k', label="Haut Glacier d'Arolla on a finer grid (79 nodes)"); ax.legend(fontsize=8, loc='lower left')
 ax.set_yticks([0, 1]); ax.set_yticklabels(['fails', 'converges']); ax.set_xlabel('$H/\\Delta x$'); ax.set_xlim(0, 4.5); ax.set_ylim(-0.3, 1.3)
 ax.set_title('Shooting-method convergence vs aspect ratio', fontsize=11); ax.grid(alpha=.3)
 # (c) Franz Josef velocities
