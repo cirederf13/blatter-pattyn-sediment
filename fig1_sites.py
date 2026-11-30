@@ -252,6 +252,6 @@ if __name__ == '__main__':
         if mode == 'vel':
             cax = fig.add_axes([0.36, 0.045, 0.28, 0.035])
             cb = fig.colorbar(plt.cm.ScalarMappable(norm=matplotlib.colors.LogNorm(3, 600), cmap='plasma'), cax=cax, orientation='horizontal')
-            cb.set_ticks([3, 10, 30, 100, 300]); cb.set_ticklabels(['3', '10', '30', '100', '300']); cb.ax.tick_params(labelsize=12); cb.set_label('modelled surface speed (m yr$^{-1}$)', fontsize=13)
+            cb.set_ticks([3, 10, 30, 100, 300]); cb.set_ticklabels(['3', '10', '30', '100', '300']); cb.ax.tick_params(labelsize=12); cb.set_label('modelled surface velocity (m yr$^{-1}$)', fontsize=13)
         plt.savefig(bf.FIG_DIR / f'{fname}.png', dpi=150, bbox_inches='tight'); plt.savefig(bf.FIG_DIR / f'{fname}.pdf', bbox_inches='tight')
         print('saved', fname)
