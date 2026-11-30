@@ -233,7 +233,7 @@ def draw(ax, p, pad=1500, scale_km=2, mode='elev'):
     ax.add_patch(plt.Rectangle((bx - 0.03 * (x1 - x0), by - 0.03 * (y1 - y0)), scale_km * 1e3 + 0.06 * (x1 - x0), 0.14 * (y1 - y0), fc='w', ec='none', alpha=0.75, zorder=7))
     ax.plot([bx, bx + scale_km * 1e3], [by, by], 'k', lw=4, zorder=8); ax.text(bx + scale_km * 500, by + 0.035 * (y1 - y0), f'{scale_km} km', ha='center', fontsize=12, zorder=8)
     latlon_axes(ax, p['crs'], p.get('lon_n', 2))
-    ax.set_title(p['name'], fontsize=14)
+    ax.set_title({'Franz Josef Glacier': 'Franz Josef Glacier\nK\u0101 Roimata o\nHine Hukatere'}.get(p['name'], p['name']), fontsize=14)
 
 
 if __name__ == '__main__':

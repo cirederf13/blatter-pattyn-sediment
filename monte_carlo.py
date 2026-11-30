@@ -95,7 +95,7 @@ def summary():
     for gi, g in enumerate(GLACIERS):
         rr = [r for r in rows if r['glacier'] == g]; ok = [r for r in rr if not np.isnan(r['T63'])]
         pars = np.array([values[int(r['sample'])] for r in ok])
-        line = f'{g:12s}{len(ok):4d}/{len(rr):<3d}'
+        line = f'{g:12s}{len(ok):4d}/{len(rr):<3d}'; labelled = False
         for mi, m in enumerate(METRICS):
             v = np.array([r[m] for r in ok]); p = np.percentile(v, [5, 50, 95])
             line += f'  {p[0]:5.2f} {p[1]:5.2f} {p[2]:5.2f}   '
@@ -125,11 +125,13 @@ def summary():
                     ax.axvline(0.0, color='k', ls=':', lw=1)
                 if m in ('T63', 'T10'):
                     ax.xaxis.set_major_locator(MaxNLocator(4))
-                ax.set_yticks([])
+                ax.yaxis.set_major_locator(MaxNLocator(3, integer=True)); ax.tick_params(axis='y', labelsize=8)
+                if not labelled:
+                    ax.set_ylabel('Frequency', fontsize=9); labelled = True
             if gi == 0:
                 ax.set_title(titles[m], fontsize=10)
             if mi == 0:
-                ax.set_ylabel(names[g], fontsize=10)
+                ax.annotate(names[g], xy=(-0.36, 0.5), xycoords='axes fraction', rotation=90, ha='center', va='center', fontsize=10)
         print(line)
         for k, m in enumerate(('T63', 'Kg', 'Da')):
             v = np.array([r[m] for r in ok])
